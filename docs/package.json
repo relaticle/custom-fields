@@ -23,7 +23,7 @@
     "overrides": {
         "@tiptap/core": "^3.30.5",
         "esbuild": "^0.28.1",
-        "glob": "^14.0.4",
+        "glob": "^14.0.7",
         "js-yaml": "^4.3.2",
         "mdast-util-to-markdown": "2.1.2",
         "minimatch": "^11.0.5",
