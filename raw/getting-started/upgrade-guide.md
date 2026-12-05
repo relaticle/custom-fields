@@ -1,7 +1,7 @@
 ---
 title: "Upgrade Guide"
 description: "Upgrade Custom Fields from v2 to v3"
-canonical_url: "https://relaticle.github.io/getting-started/upgrade-guide"
+canonical_url: "https://relaticle.github.io/custom-fields/getting-started/upgrade-guide"
 ---
 # Upgrade Guide
 
@@ -31,57 +31,11 @@ The upgrade command automatically handles data migrations for phone fields, emai
 
 ### Command Options
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Option
-    </th>
-    
-    <th>
-      Description
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        --dry-run
-      </code>
-    </td>
-    
-    <td>
-      Show what would be migrated without making changes
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        --force
-      </code>
-    </td>
-    
-    <td>
-      Run without confirmation prompts
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        --skip=
-      </code>
-    </td>
-    
-    <td>
-      Skip specific steps (comma-separated)
-    </td>
-  </tr>
-</tbody>
-</table>
+| Option | Description |
+| --- | --- |
+| `--dry-run` | Show what would be migrated without making changes |
+| `--force` | Run without confirmation prompts |
+| `--skip=` | Skip specific steps (comma-separated) |
 
 **Skippable steps**: `lookup-fields`, `email-format`, `phone-format`, `validate-schema`, `clear-caches`
 
@@ -111,7 +65,7 @@ php artisan migrate
 For example, a release may relax the `custom_fields` unique key from
 `(code, entity_type[, tenant])` to `(code, entity_type[, tenant], custom_field_section_id)`
 so a field code can be reused across different sections — the shape `onlySections()` (see
-[Builder Scoping](https://relaticle.github.io/essentials/builder-scoping)) relies on. Existing installs need the
+[Builder Scoping](https://relaticle.github.io/custom-fields/essentials/builder-scoping)) relies on. Existing installs need the
 republish-and-migrate step above to pick that change up; it is not applied automatically.
 
 **Before rolling that migration back**, resolve any rows that ended up sharing a code
@@ -277,4 +231,4 @@ If you have custom code referencing `lookup_type` on non-record fields, remove t
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

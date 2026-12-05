@@ -1,7 +1,7 @@
 ---
 title: "Support"
 description: "Get help with Custom Fields"
-canonical_url: "https://relaticle.github.io/community/support"
+canonical_url: "https://relaticle.github.io/custom-fields/community/support"
 ---
 # Support
 
@@ -17,4 +17,4 @@ Feel free to reach out with your queries, and we'll get back to you promptly.
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

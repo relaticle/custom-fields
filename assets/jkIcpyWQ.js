@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Lr as e,Pr as t,Zr as n,m as r,ur as i}from"#entry";import{t as a}from"./C0bwv21E.js";var o={};function s(r,o){return t(),i(a,{class:`flex-1 min-h-auto`},{default:n(()=>[e(r.$slots,`default`)]),_:3})}var c=r(o,[[`render`,s]]);export{c as default};

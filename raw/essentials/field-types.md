@@ -1,7 +1,7 @@
 ---
 title: "Field Types"
 description: "Built-in field types and how to create custom ones"
-canonical_url: "https://relaticle.github.io/essentials/field-types"
+canonical_url: "https://relaticle.github.io/custom-fields/essentials/field-types"
 ---
 # Field Types
 
@@ -13,513 +13,30 @@ Custom Fields comes with 20+ built-in field types and allows you to create your 
 
 Custom Fields includes 20+ pre-configured field types:
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Field Type
-    </th>
-    
-    <th>
-      Key
-    </th>
-    
-    <th>
-      Data Type
-    </th>
-    
-    <th>
-      Description
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <strong>
-        Text Input
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        text
-      </code>
-    </td>
-    
-    <td>
-      Text
-    </td>
-    
-    <td>
-      Basic text input with validation
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Email
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        email
-      </code>
-    </td>
-    
-    <td>
-      Multi-choice
-    </td>
-    
-    <td>
-      Email input with validation
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Phone
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        phone
-      </code>
-    </td>
-    
-    <td>
-      Multi-choice
-    </td>
-    
-    <td>
-      Phone number input
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Link
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        link
-      </code>
-    </td>
-    
-    <td>
-      Multi-choice
-    </td>
-    
-    <td>
-      URL or bare domain, normalized on save
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Textarea
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        textarea
-      </code>
-    </td>
-    
-    <td>
-      Text
-    </td>
-    
-    <td>
-      Multi-line text input
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Rich Editor
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        rich-editor
-      </code>
-    </td>
-    
-    <td>
-      Text
-    </td>
-    
-    <td>
-      WYSIWYG editor with formatting
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Markdown Editor
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        markdown-editor
-      </code>
-    </td>
-    
-    <td>
-      Text
-    </td>
-    
-    <td>
-      Markdown syntax with preview
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Number
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        number
-      </code>
-    </td>
-    
-    <td>
-      Numeric
-    </td>
-    
-    <td>
-      Numeric input with min/max validation
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Currency
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        currency
-      </code>
-    </td>
-    
-    <td>
-      Float
-    </td>
-    
-    <td>
-      Currency formatting with locale support
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Tags Input
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        tags-input
-      </code>
-    </td>
-    
-    <td>
-      Multi-choice
-    </td>
-    
-    <td>
-      Multiple tags with autocomplete
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Select
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        select
-      </code>
-    </td>
-    
-    <td>
-      Single-choice
-    </td>
-    
-    <td>
-      Single selection dropdown
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Multi-Select
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        multi-select
-      </code>
-    </td>
-    
-    <td>
-      Multi-choice
-    </td>
-    
-    <td>
-      Multiple selections
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Radio
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        radio
-      </code>
-    </td>
-    
-    <td>
-      Single-choice
-    </td>
-    
-    <td>
-      Single choice radio buttons
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Checkbox
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        checkbox
-      </code>
-    </td>
-    
-    <td>
-      Boolean
-    </td>
-    
-    <td>
-      Simple true/false toggle
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Checkbox List
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        checkbox-list
-      </code>
-    </td>
-    
-    <td>
-      Multi-choice
-    </td>
-    
-    <td>
-      Multiple checkboxes
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Toggle
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        toggle
-      </code>
-    </td>
-    
-    <td>
-      Boolean
-    </td>
-    
-    <td>
-      Switch-style toggle
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Toggle Buttons
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        toggle-buttons
-      </code>
-    </td>
-    
-    <td>
-      Single-choice
-    </td>
-    
-    <td>
-      Button group selection
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Date
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        date
-      </code>
-    </td>
-    
-    <td>
-      Date
-    </td>
-    
-    <td>
-      Date picker
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Date Time
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        date-time
-      </code>
-    </td>
-    
-    <td>
-      DateTime
-    </td>
-    
-    <td>
-      Date and time picker
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Color Picker
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        color-picker
-      </code>
-    </td>
-    
-    <td>
-      Text
-    </td>
-    
-    <td>
-      Visual color selection
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        File Upload
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        file-upload
-      </code>
-    </td>
-    
-    <td>
-      String
-    </td>
-    
-    <td>
-      File upload with validation
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <strong>
-        Record
-      </strong>
-    </td>
-    
-    <td>
-      <code>
-        record
-      </code>
-    </td>
-    
-    <td>
-      Multi-choice
-    </td>
-    
-    <td>
-      Polymorphic model lookup
-    </td>
-  </tr>
-</tbody>
-</table>
+| Field Type | Key | Data Type | Description |
+| --- | --- | --- | --- |
+| **Text Input** | `text` | Text | Basic text input with validation |
+| **Email** | `email` | Multi-choice | Email input with validation |
+| **Phone** | `phone` | Multi-choice | Phone number input |
+| **Link** | `link` | Multi-choice | URL or bare domain, normalized on save |
+| **Textarea** | `textarea` | Text | Multi-line text input |
+| **Rich Editor** | `rich-editor` | Text | WYSIWYG editor with formatting |
+| **Markdown Editor** | `markdown-editor` | Text | Markdown syntax with preview |
+| **Number** | `number` | Numeric | Numeric input with min/max validation |
+| **Currency** | `currency` | Float | Currency formatting with locale support |
+| **Tags Input** | `tags-input` | Multi-choice | Multiple tags with autocomplete |
+| **Select** | `select` | Single-choice | Single selection dropdown |
+| **Multi-Select** | `multi-select` | Multi-choice | Multiple selections |
+| **Radio** | `radio` | Single-choice | Single choice radio buttons |
+| **Checkbox** | `checkbox` | Boolean | Simple true/false toggle |
+| **Checkbox List** | `checkbox-list` | Multi-choice | Multiple checkboxes |
+| **Toggle** | `toggle` | Boolean | Switch-style toggle |
+| **Toggle Buttons** | `toggle-buttons` | Single-choice | Button group selection |
+| **Date** | `date` | Date | Date picker |
+| **Date Time** | `date-time` | DateTime | Date and time picker |
+| **Color Picker** | `color-picker` | Text | Visual color selection |
+| **File Upload** | `file-upload` | String | File upload with validation |
+| **Record** | `record` | Multi-choice | Polymorphic model lookup |
 
 ## Creating Custom Field Types
 
@@ -742,13 +259,13 @@ Control whether users can store multiple values in a single field and enforce un
 ->requiresLookupType()
 ```
 
-**supportsMultiValue()** -- Shows an "Allow Multiple Values" toggle in the field editor. When enabled by the user, the field accepts multiple values (e.g., multiple emails or phone numbers) and a "Max Values" input appears. Used by Email, Phone, Link, and Record field types.
+**`supportsMultiValue()`** -- Shows an "Allow Multiple Values" toggle in the field editor. When enabled by the user, the field accepts multiple values (e.g., multiple emails or phone numbers) and a "Max Values" input appears. Used by Email, Phone, Link, and Record field types.
 
-**supportsUniqueConstraint()** -- Shows a "Unique per Entity Type" toggle in the field editor. When enabled by the user, a `UniqueCustomFieldValue` validation rule is applied to prevent duplicate values across records of the same entity type. Used by Email, Phone, Link, Text, Textarea, and Number field types.
+**`supportsUniqueConstraint()`** -- Shows a "Unique per Entity Type" toggle in the field editor. When enabled by the user, a `UniqueCustomFieldValue` validation rule is applied to prevent duplicate values across records of the same entity type. Used by Email, Phone, Link, Text, Textarea, and Number field types.
 
-**defaultItemValidationRules(array $rules)** -- Validation rules automatically applied to **each individual item** in a multi-value field. These are not user-configurable -- they are hardcoded per field type. Only available for `MULTI_CHOICE` data types; throws `InvalidArgumentException` otherwise.
+**`defaultItemValidationRules(array $rules)`** -- Validation rules automatically applied to **each individual item** in a multi-value field. These are not user-configurable -- they are hardcoded per field type. Only available for `MULTI_CHOICE` data types; throws `InvalidArgumentException` otherwise.
 
-**requiresLookupType()** -- Replaces the user-defined options UI with an entity type selector. The field stores references to records of the selected entity type instead of static option values. Import/export treats these as entity references. Currently used by the Record field type.
+**`requiresLookupType()`** -- Replaces the user-defined options UI with an entity type selector. The field stores references to records of the selected entity type instead of static option values. Import/export treats these as entity references. Currently used by the Record field type.
 
 Example -- the Email field type combines these to support multiple unique emails with per-item validation:
 
@@ -766,75 +283,11 @@ return FieldSchema::multiChoice()
 
 A field type can rewrite a value before it is stored. Three methods on `BaseFieldType` control this, and each has a default.
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Method
-    </th>
-    
-    <th>
-      Default
-    </th>
-    
-    <th>
-      Override it when
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        setValue(string $value): string
-      </code>
-    </td>
-    
-    <td>
-      returns the value
-    </td>
-    
-    <td>
-      the stored form depends on the value alone
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        normalize(string $value, CustomField $customField): string
-      </code>
-    </td>
-    
-    <td>
-      calls <code>
-        setValue()
-      </code>
-    </td>
-    
-    <td>
-      the stored form depends on a field setting
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        equivalentValues(string $value, CustomField $customField): array
-      </code>
-    </td>
-    
-    <td>
-      the normalized value alone
-    </td>
-    
-    <td>
-      several stored forms count as the same value
-    </td>
-  </tr>
-</tbody>
-</table>
+| Method | Default | Override it when |
+| --- | --- | --- |
+| `setValue(string $value): string` | returns the value | the stored form depends on the value alone |
+| `normalize(string $value, CustomField $customField): string` | calls `setValue()` | the stored form depends on a field setting |
+| `equivalentValues(string $value, CustomField $customField): array` | the normalized value alone | several stored forms count as the same value |
 
 ```php
 public function setValue(string $value): string
@@ -845,7 +298,7 @@ public function setValue(string $value): string
 
 `normalize()` runs on every write path, for each item of a multi-value field. Keep it idempotent: normalizing a normalized value must return the same value.
 
-The unique rule rejects a value when another record holds any form that `equivalentValues()` returns. The [data model](https://relaticle.github.io/essentials/data-model#how-a-value-is-stored) page lists the stored form of each built-in type.
+The unique rule rejects a value when another record holds any form that `equivalentValues()` returns. The [data model](https://relaticle.github.io/custom-fields/essentials/data-model#how-a-value-is-stored) page lists the stored form of each built-in type.
 
 ### Import Customization
 
@@ -858,9 +311,9 @@ Control how field values appear in import templates and how raw import data is t
 })
 ```
 
-**importExample(string $example)** -- Displayed as a sample value in the import template UI, helping users understand the expected format for this field type.
+**`importExample(string $example)`** -- Displayed as a sample value in the import template UI, helping users understand the expected format for this field type.
 
-**importTransformer(Closure $transformer)** -- Receives the raw value from the import file and returns the transformed value for storage. Without a transformer, the raw value is stored as-is. The closure signature is `function (mixed $state): mixed`.
+**`importTransformer(Closure $transformer)`** -- Receives the raw value from the import file and returns the transformed value for storage. Without a transformer, the raw value is stored as-is. The closure signature is `function (mixed $state): mixed`.
 
 Example -- the Currency field type strips formatting characters on import:
 
@@ -980,9 +433,9 @@ enum FieldDataType: string
 1. **Use Existing Filament Components**: Build on Filament's components like `Select`, `TextInput`, etc.
 2. **Follow Naming Conventions**:
 
-  - Use `kebab-case` for keys (e.g., `star-rating`, `country-select`)
-  - **Use a project prefix** for custom types (e.g., `acme-star-rating`) to avoid conflicts with built-in types
-  - Only skip the prefix when intentionally replacing a built-in type
+   - Use `kebab-case` for keys (e.g., `star-rating`, `country-select`)
+   - **Use a project prefix** for custom types (e.g., `acme-star-rating`) to avoid conflicts with built-in types
+   - Only skip the prefix when intentionally replacing a built-in type
 3. **Choose the Right Data Type**: Select the data type that matches how your field's values should be stored
 4. **Use Closures for Flexibility**: For complex components, use closure-based definitions
 5. **Test Your Components**: Ensure your field type works in forms, tables, and infolists
@@ -1023,4 +476,4 @@ Your custom field type will now appear in the field type dropdown when creating 
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

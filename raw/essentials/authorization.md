@@ -1,7 +1,7 @@
 ---
 title: "Authorization"
 description: "Control access to the Custom Fields management interface"
-canonical_url: "https://relaticle.github.io/essentials/authorization"
+canonical_url: "https://relaticle.github.io/custom-fields/essentials/authorization"
 ---
 # Authorization
 
@@ -33,4 +33,4 @@ class AdminPanelProvider extends PanelProvider
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

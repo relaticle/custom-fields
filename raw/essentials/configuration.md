@@ -1,7 +1,7 @@
 ---
 title: "Configuration"
 description: "Configure all aspects of the Custom Fields package"
-canonical_url: "https://relaticle.github.io/essentials/configuration"
+canonical_url: "https://relaticle.github.io/custom-fields/essentials/configuration"
 ---
 # Configuration
 
@@ -61,101 +61,12 @@ class AppServiceProvider extends ServiceProvider
 
 The configured format applies to:
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Component
-    </th>
-    
-    <th>
-      Without config
-    </th>
-    
-    <th>
-      With config
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      Form date pickers
-    </td>
-    
-    <td>
-      <code>
-        Y-m-d
-      </code>
-      
-       / <code>
-        Y-m-d H:i:s
-      </code>
-    </td>
-    
-    <td>
-      Your format
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      Table columns
-    </td>
-    
-    <td>
-      <code>
-        M j, Y
-      </code>
-      
-       / <code>
-        M j, Y H:i
-      </code>
-    </td>
-    
-    <td>
-      Your format
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      Infolist entries
-    </td>
-    
-    <td>
-      <code>
-        Y-m-d
-      </code>
-      
-       / <code>
-        Y-m-d H:i:s
-      </code>
-    </td>
-    
-    <td>
-      Your format
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      Validation messages
-    </td>
-    
-    <td>
-      <code>
-        M j, Y
-      </code>
-    </td>
-    
-    <td>
-      Your format
-    </td>
-  </tr>
-</tbody>
-</table>
+| Component | Without config | With config |
+| --- | --- | --- |
+| Form date pickers | `Y-m-d` / `Y-m-d H:i:s` | Your format |
+| Table columns | `M j, Y` / `M j, Y H:i` | Your format |
+| Infolist entries | `Y-m-d` / `Y-m-d H:i:s` | Your format |
+| Validation messages | `M j, Y` | Your format |
 
 <alert type="info">
 
@@ -286,123 +197,13 @@ orders and pages its lookups:
 ],
 ```
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Key
-    </th>
-    
-    <th>
-      Default
-    </th>
-    
-    <th>
-      Effect
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        searchable_threshold
-      </code>
-    </td>
-    
-    <td>
-      <code>
-        10
-      </code>
-    </td>
-    
-    <td>
-      Select and multi-select fields render a search box only when they have more options than this. Set it to <code>
-        0
-      </code>
-      
-       to always render one.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        record_lookup.order_column
-      </code>
-    </td>
-    
-    <td>
-      <code>
-        null
-      </code>
-    </td>
-    
-    <td>
-      Column the record-select orders its initial page and search results by. <code>
-        null
-      </code>
-      
-       means the model's key, which is backed by the primary key index. Name a real column to override.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        record_lookup.order_direction
-      </code>
-    </td>
-    
-    <td>
-      <code>
-        'desc'
-      </code>
-    </td>
-    
-    <td>
-      Direction for that column. The model key is always applied after it, so rows sharing a value keep a fixed order.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        record_lookup.limit
-      </code>
-    </td>
-    
-    <td>
-      <code>
-        50
-      </code>
-    </td>
-    
-    <td>
-      Rows fetched for the initial page and for each search.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        record_lookup.min_search_length
-      </code>
-    </td>
-    
-    <td>
-      <code>
-        2
-      </code>
-    </td>
-    
-    <td>
-      Characters required before a filtered lookup query is issued. Below it, the field shows the unfiltered first page. Both the server and the field's JavaScript read this value.
-    </td>
-  </tr>
-</tbody>
-</table>
+| Key | Default | Effect |
+| --- | --- | --- |
+| `searchable_threshold` | `10` | Select and multi-select fields render a search box only when they have more options than this. Set it to `0` to always render one. |
+| `record_lookup.order_column` | `null` | Column the record-select orders its initial page and search results by. `null` means the model's key, which is backed by the primary key index. Name a real column to override. |
+| `record_lookup.order_direction` | `'desc'` | Direction for that column. The model key is always applied after it, so rows sharing a value keep a fixed order. |
+| `record_lookup.limit` | `50` | Rows fetched for the initial page and for each search. |
+| `record_lookup.min_search_length` | `2` | Characters required before a filtered lookup query is issued. Below it, the field shows the unfiltered first page. Both the server and the field's JavaScript read this value. |
 
 <alert type="info">
 
@@ -443,213 +244,24 @@ Customize table names and paths:
 
 The package supports these features that can be enabled/disabled:
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Feature
-    </th>
-    
-    <th>
-      Description
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        FIELD_CONDITIONAL_VISIBILITY
-      </code>
-    </td>
-    
-    <td>
-      Show/hide fields based on conditions
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        FIELD_ENCRYPTION
-      </code>
-    </td>
-    
-    <td>
-      Encrypt sensitive field values
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        FIELD_OPTION_COLORS
-      </code>
-    </td>
-    
-    <td>
-      Color-coded options for select fields
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        FIELD_CODE_AUTO_GENERATE
-      </code>
-    </td>
-    
-    <td>
-      Auto-generate field codes from names
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        FIELD_MULTI_VALUE
-      </code>
-    </td>
-    
-    <td>
-      Allow multiple values per field
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        FIELD_UNIQUE_VALUE
-      </code>
-    </td>
-    
-    <td>
-      Enforce unique constraint per entity type
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        FIELD_VALIDATION_RULES
-      </code>
-    </td>
-    
-    <td>
-      Enable validation rule configuration
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        UI_TABLE_COLUMNS
-      </code>
-    </td>
-    
-    <td>
-      Show custom fields as table columns
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        UI_TOGGLEABLE_COLUMNS
-      </code>
-    </td>
-    
-    <td>
-      Allow users to toggle column visibility
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        UI_TOGGLEABLE_COLUMNS_HIDDEN_DEFAULT
-      </code>
-    </td>
-    
-    <td>
-      Hide toggleable columns by default
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        UI_TABLE_FILTERS
-      </code>
-    </td>
-    
-    <td>
-      Enable filtering by custom field values
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        UI_FIELD_WIDTH_CONTROL
-      </code>
-    </td>
-    
-    <td>
-      Custom field width per field
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        UI_SECTION_WIDTH_CONTROL
-      </code>
-    </td>
-    
-    <td>
-      Section-level layout width (25/33/50/66/75/100)
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        SYSTEM_MANAGEMENT_INTERFACE
-      </code>
-    </td>
-    
-    <td>
-      Enable the management interface
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        SYSTEM_MULTI_TENANCY
-      </code>
-    </td>
-    
-    <td>
-      Enable multi-tenant isolation
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        SYSTEM_SECTIONS
-      </code>
-    </td>
-    
-    <td>
-      Enable field grouping in sections
-    </td>
-  </tr>
-</tbody>
-</table>
+| Feature | Description |
+| --- | --- |
+| `FIELD_CONDITIONAL_VISIBILITY` | Show/hide fields based on conditions |
+| `FIELD_ENCRYPTION` | Encrypt sensitive field values |
+| `FIELD_OPTION_COLORS` | Color-coded options for select fields |
+| `FIELD_CODE_AUTO_GENERATE` | Auto-generate field codes from names |
+| `FIELD_MULTI_VALUE` | Allow multiple values per field |
+| `FIELD_UNIQUE_VALUE` | Enforce unique constraint per entity type |
+| `FIELD_VALIDATION_RULES` | Enable validation rule configuration |
+| `UI_TABLE_COLUMNS` | Show custom fields as table columns |
+| `UI_TOGGLEABLE_COLUMNS` | Allow users to toggle column visibility |
+| `UI_TOGGLEABLE_COLUMNS_HIDDEN_DEFAULT` | Hide toggleable columns by default |
+| `UI_TABLE_FILTERS` | Enable filtering by custom field values |
+| `UI_FIELD_WIDTH_CONTROL` | Custom field width per field |
+| `UI_SECTION_WIDTH_CONTROL` | Section-level layout width (25/33/50/66/75/100) |
+| `SYSTEM_MANAGEMENT_INTERFACE` | Enable the management interface |
+| `SYSTEM_MULTI_TENANCY` | Enable multi-tenant isolation |
+| `SYSTEM_SECTIONS` | Enable field grouping in sections |
 
 <alert type="info">
 
@@ -792,4 +404,4 @@ Use environment variables for flexible configuration:
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

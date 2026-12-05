@@ -1,7 +1,7 @@
 ---
 title: "Import/Export"
 description: "Learn how to import and export custom field data with import/export actions"
-canonical_url: "https://relaticle.github.io/essentials/import-export"
+canonical_url: "https://relaticle.github.io/custom-fields/essentials/import-export"
 ---
 # Import/Export
 
@@ -76,4 +76,4 @@ class ProductExporter extends Exporter
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

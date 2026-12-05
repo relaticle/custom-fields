@@ -1,7 +1,7 @@
 ---
 title: "Installation"
 description: "Get started with Custom Fields in just a few steps"
-canonical_url: "https://relaticle.github.io/getting-started/installation"
+canonical_url: "https://relaticle.github.io/custom-fields/getting-started/installation"
 ---
 # Installation
 
@@ -20,7 +20,7 @@ Get started with Custom Fields in just a few steps.
 
 ### 1. Purchase a License
 
-[View pricing plans](https://relaticle.github.io/#pricing) and choose the one that fits your project.
+[View pricing plans](https://relaticle.github.io/custom-fields/#pricing) and choose the one that fits your project.
 
 ### 2. Add Private Repository
 
@@ -62,7 +62,7 @@ You need a custom Filament theme to include the Custom Fields styles. If you hav
 
 Once you have a custom Filament theme set up, add the plugin's views to your theme CSS file:
 
-**resources/css/filament/admin/theme.css**
+**`resources/css/filament/admin/theme.css`**
 
 ```css
 @source '../../../../vendor/relaticle/custom-fields/resources';
@@ -100,10 +100,10 @@ php artisan vendor:publish --tag="custom-fields-migrations"
 php artisan migrate
 ```
 
-See the [upgrade guide](https://relaticle.github.io/getting-started/upgrade-guide#picking-up-new-migrations) for a
+See the [upgrade guide](https://relaticle.github.io/custom-fields/getting-started/upgrade-guide#picking-up-new-migrations) for a
 concrete example of a release that requires this step.
 
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

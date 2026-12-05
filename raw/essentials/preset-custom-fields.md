@@ -1,7 +1,7 @@
 ---
 title: "Preset Custom Fields"
 description: "Programmatically define and deploy custom fields using migrations"
-canonical_url: "https://relaticle.github.io/essentials/preset-custom-fields"
+canonical_url: "https://relaticle.github.io/custom-fields/essentials/preset-custom-fields"
 ---
 # Preset Custom Fields
 
@@ -374,4 +374,4 @@ php artisan migrate --path=database/custom-fields/2025_08_15_022226_create_gener
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

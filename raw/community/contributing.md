@@ -1,7 +1,7 @@
 ---
 title: "Contributing"
 description: "How to contribute to Custom Fields"
-canonical_url: "https://relaticle.github.io/community/contributing"
+canonical_url: "https://relaticle.github.io/custom-fields/community/contributing"
 ---
 # Contributing
 
@@ -255,4 +255,4 @@ Thank you for helping make Custom Fields better for everyone!
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

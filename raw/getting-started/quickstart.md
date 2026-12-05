@@ -1,7 +1,7 @@
 ---
 title: "Quickstart"
 description: "Get Custom Fields v3 working in your Filament project in under 5 minutes"
-canonical_url: "https://relaticle.github.io/getting-started/quickstart"
+canonical_url: "https://relaticle.github.io/custom-fields/getting-started/quickstart"
 ---
 # Quickstart
 
@@ -119,4 +119,4 @@ Your resource now has dynamic custom fields! Users can:
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.

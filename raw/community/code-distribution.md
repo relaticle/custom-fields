@@ -1,7 +1,7 @@
 ---
 title: "Code Distribution"
 description: "Guidelines for distributing Custom Fields code"
-canonical_url: "https://relaticle.github.io/community/code-distribution"
+canonical_url: "https://relaticle.github.io/custom-fields/community/code-distribution"
 ---
 # Code Distribution
 
@@ -101,4 +101,4 @@ For questions about code distribution, licensing, or contributing:
 
 ## Sitemap
 
-See the full [sitemap](https://relaticle.github.io/sitemap.md) for all pages.
+See the full [sitemap](https://relaticle.github.io/custom-fields/sitemap.md) for all pages.
