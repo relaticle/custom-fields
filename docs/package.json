@@ -8,11 +8,11 @@
     },
     "dependencies": {
         "@nuxt/image": "^2.2.0",
-        "@nuxt/scripts": "^1.3.9",
-        "@nuxt/ui": "^4.12.0",
-        "@unhead/vue": "^3.4.1",
-        "docus": "^5.15.0",
-        "nuxt": "^4.6.3",
+        "@nuxt/scripts": "^1.3.14",
+        "@nuxt/ui": "^4.13.1",
+        "@unhead/vue": "^3.5.4",
+        "docus": "^5.15.1",
+        "nuxt": "^4.7.0",
         "typescript": "^7.0.2"
     },
     "devDependencies": {
