@@ -7,6 +7,7 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Relaticle\CustomFields\Enums\CustomFieldsFeature;
 use Relaticle\CustomFields\FeatureSystem\FeatureManager;
 use Relaticle\CustomFields\Models\Contracts\HasCustomFields;
@@ -99,13 +100,22 @@ final class FormContainer extends Grid
             return;
         }
 
-        $hiddenFields = collect($this->getChildSchemas(withHidden: true))
+        $fields = collect($this->getChildSchemas(withHidden: true))
             ->flatMap(fn (Schema $schema): array => $schema->getFlatFields(withHidden: true))
-            ->filter(fn (Field $field): bool => isset($this->renderedFields[$field->getName()]) && $this->isHiddenWithin($field));
+            ->filter(fn (Field $field): bool => isset($this->renderedFields[$field->getName()]));
+
+        // Filament 5.12.5+ drops the whole key once every field in it is blank, and the record would keep values the user cleared.
+        $fields->each(function (Field $field) use (&$state): void {
+            $customFieldsStatePath = Str::chopEnd($field->getStatePath(), '.'.$this->renderedFields[$field->getName()]->code);
+
+            if (! is_array(data_get($state, $customFieldsStatePath))) {
+                data_set($state, $customFieldsStatePath, []);
+            }
+        });
 
         // Filament drops a hidden field from the submitted data, and the record would store null for it.
         // The user never saw it, so it keeps what is stored, whatever the browser sent.
-        $hiddenFields->each(function (Field $field) use ($record, &$state): void {
+        $fields->filter(fn (Field $field): bool => $this->isHiddenWithin($field))->each(function (Field $field) use ($record, &$state): void {
             data_set($state, $field->getStatePath(), $record->getCustomFieldValue($this->renderedFields[$field->getName()]));
         });
     }
