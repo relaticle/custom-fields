@@ -1,0 +1,1 @@
+import{jn as e}from"#entry";import t from"./CiKUMFPr.js";var n=e({name:`Deutsch (Österreich)`,code:`de-AT`,messages:t.messages});export{n as default};

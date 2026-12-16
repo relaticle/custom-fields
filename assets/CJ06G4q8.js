@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Br as e,Lr as t,ei as n,m as r,pr as i}from"#entry";import{t as a}from"./B-uGcrK_.js";function o(r,o){return t(),i(a,{class:`flex-1 min-h-auto`},{default:n(()=>[e(r.$slots,`default`)]),_:3})}var s=r({},[[`render`,o]]);export{s as default};

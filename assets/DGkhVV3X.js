@@ -1,1 +1,0 @@
-import{An as e,kn as t}from"#entry";var n=e({name:`English (United Kingdom)`,code:`en-GB`,messages:t.messages});export{n as default};

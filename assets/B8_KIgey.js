@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{$r as e,Ir as t,fr as n,m as r,zr as i}from"#entry";import{t as a}from"./DZuxXGve.js";var o={};function s(r,o){return t(),n(a,{class:`flex-1 min-h-auto`},{default:e(()=>[i(r.$slots,`default`)]),_:3})}var c=r(o,[[`render`,s]]);export{c as default};

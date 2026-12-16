@@ -1,1 +1,0 @@
-import{An as e}from"#entry";import t from"./C-luxM7z.js";var n=e({name:`Deutsch (Österreich)`,code:`de-AT`,messages:t.messages});export{n as default};
