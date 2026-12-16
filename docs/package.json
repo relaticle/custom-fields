@@ -28,6 +28,7 @@
         "mdast-util-to-markdown": "2.1.2",
         "minimatch": "^11.0.5",
         "sharp": "^0.35.4",
+        "tar": "^8.1.9",
         "zod": "$zod"
     }
 }
