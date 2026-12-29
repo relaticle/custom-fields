@@ -131,7 +131,7 @@ All tiers include every feature. Dev/staging environments are always free.
       - 1 year updates
     button:
       label: Purchase
-      to: https://relaticle.lemonsqueezy.com/buy/803d5933-4b12-4869-9d93-f96797339603
+      to: https://buy.polar.sh/polar_cl_lAYaEyFmGpfhTJv5yFRltj2uOSeBeoWLG4bNy0ydfPH
       target: _blank
     ---
     :::
@@ -147,7 +147,7 @@ All tiers include every feature. Dev/staging environments are always free.
       - 1 year updates
     button:
       label: Purchase
-      to: https://relaticle.lemonsqueezy.com/buy/803d5933-4b12-4869-9d93-f96797339603
+      to: https://buy.polar.sh/polar_cl_MmXYIZjwlnZBlFKo9ULjMvXDLBuKkp6onvsvh0GL3Hn
       target: _blank
     ---
     :::
@@ -164,7 +164,7 @@ All tiers include every feature. Dev/staging environments are always free.
       - 1 year updates
     button:
       label: Purchase
-      to: https://relaticle.lemonsqueezy.com/buy/803d5933-4b12-4869-9d93-f96797339603
+      to: https://buy.polar.sh/polar_cl_aca6F5lHICRfiohookkIMJ1CwNyp9VknFEV6H0t4354
       target: _blank
     ---
     :::
