@@ -505,6 +505,89 @@ test('relation condition is consistent across field, section, backend and JS sur
         ->and($this->frontendService->buildSectionVisibilityExpression($section, $allFields))->toBeNull();
 });
 
+/**
+ * Two conditions on the `status` trigger: empty, or a specific value.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function twoStatusConditions(): array
+{
+    return [
+        ['field_code' => 'status', 'operator' => VisibilityOperator::IS_EMPTY, 'value' => null],
+        ['field_code' => 'status', 'operator' => VisibilityOperator::EQUALS, 'value' => 'unknown'],
+    ];
+}
+
+test('hide_when negates the combined conditions, not each condition, for fields', function (VisibilityLogic $logic): void {
+    $settingsFor = fn (VisibilityMode $mode): array => [
+        'visibility' => [
+            'mode' => $mode,
+            'logic' => $logic,
+            'conditions' => twoStatusConditions(),
+            'always_save' => false,
+        ],
+    ];
+
+    $hideField = CustomField::factory()->create([
+        'custom_field_section_id' => $this->section->id,
+        'code' => 'hide_two_conditions',
+        'type' => 'text',
+        'settings' => $settingsFor(VisibilityMode::HIDE_WHEN),
+    ]);
+
+    $showField = CustomField::factory()->create([
+        'custom_field_section_id' => $this->section->id,
+        'code' => 'show_two_conditions',
+        'type' => 'text',
+        'settings' => $settingsFor(VisibilityMode::SHOW_WHEN),
+    ]);
+
+    $fields = collect([$this->triggerField, $hideField, $showField]);
+
+    $hideExpression = $this->frontendService->buildVisibilityExpression($hideField, $fields);
+    $showExpression = $this->frontendService->buildVisibilityExpression($showField, $fields);
+
+    // "Hide when <conditions>" must be exactly "not (show when <conditions>)". Negating each
+    // condition before joining them inverts the logic (De Morgan): hide-when-any would only hide
+    // when all conditions are met, and hide-when-all would hide as soon as one is met.
+    expect($showExpression)->toBeString()
+        ->and($hideExpression)->toBe(sprintf('(!%s)', mb_substr($showExpression, 1, -1)));
+
+    // Server side already combines first and negates once; with only one condition met,
+    // hide_when ANY hides and hide_when ALL shows.
+    $oneConditionMet = ['status' => null];
+    expect($this->coreLogic->evaluateVisibility($hideField, $oneConditionMet))
+        ->toBe($logic === VisibilityLogic::ALL);
+})->with([
+    'any' => [VisibilityLogic::ANY],
+    'all' => [VisibilityLogic::ALL],
+]);
+
+test('hide_when negates the combined conditions, not each condition, for sections', function (VisibilityLogic $logic): void {
+    $sectionFor = fn (VisibilityMode $mode): CustomFieldSection => CustomFieldSection::factory()->create([
+        'entity_type' => User::class,
+        'active' => true,
+        'settings' => [
+            'visibility' => [
+                'mode' => $mode,
+                'logic' => $logic,
+                'conditions' => twoStatusConditions(),
+            ],
+        ],
+    ]);
+
+    $fields = collect([$this->triggerField]);
+
+    $hideExpression = $this->frontendService->buildSectionVisibilityExpression($sectionFor(VisibilityMode::HIDE_WHEN), $fields);
+    $showExpression = $this->frontendService->buildSectionVisibilityExpression($sectionFor(VisibilityMode::SHOW_WHEN), $fields);
+
+    expect($showExpression)->toBeString()
+        ->and($hideExpression)->toBe('!'.$showExpression);
+})->with([
+    'any' => [VisibilityLogic::ANY],
+    'all' => [VisibilityLogic::ALL],
+]);
+
 class TestRepeaterFieldType extends BaseFieldType
 {
     public function configure(): FieldSchema

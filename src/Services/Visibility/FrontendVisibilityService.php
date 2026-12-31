@@ -63,7 +63,7 @@ final readonly class FrontendVisibilityService
 
         $jsConditions = collect($conditions)
             ->filter(fn (VisibilityConditionData $condition): bool => $this->shouldIncludeCondition($condition, $allFields))
-            ->map(fn (VisibilityConditionData $condition): ?string => $this->buildCondition($condition, $mode, $allFields))
+            ->map(fn (VisibilityConditionData $condition): ?string => $this->buildCondition($condition, $allFields))
             ->filter()
             ->values();
 
@@ -73,7 +73,7 @@ final readonly class FrontendVisibilityService
 
         $operator = $logic === VisibilityLogic::ALL ? ' && ' : ' || ';
 
-        return $jsConditions->implode($operator);
+        return $this->applyMode($jsConditions->implode($operator), $mode);
     }
 
     /**
@@ -153,7 +153,6 @@ final readonly class FrontendVisibilityService
             ->map(
                 fn (VisibilityConditionData $condition): ?string => $this->buildCondition(
                     $condition,
-                    $mode,
                     $allFields
                 )
             )
@@ -166,7 +165,7 @@ final readonly class FrontendVisibilityService
 
         $operator = $logic === VisibilityLogic::ALL ? ' && ' : ' || ';
 
-        return $jsConditions->implode($operator);
+        return $this->applyMode($jsConditions->implode($operator), $mode);
     }
 
     /**
@@ -212,7 +211,6 @@ final readonly class FrontendVisibilityService
      */
     private function buildCondition(
         VisibilityConditionData $condition,
-        VisibilityMode $mode,
         ?Collection $allFields
     ): ?string {
         if ($condition->isRelationAttribute()) {
@@ -245,8 +243,22 @@ final readonly class FrontendVisibilityService
             return null;
         }
 
-        // Apply mode logic using core service
-        return $mode === VisibilityMode::SHOW_WHEN ? $expression : sprintf('!(%s)', $expression);
+        return $expression;
+    }
+
+    /**
+     * Apply the visibility mode to the combined condition expression.
+     *
+     * The mode must wrap the conditions after they are joined by the logic operator, mirroring
+     * VisibilityData::evaluate() (combine, then VisibilityMode::shouldShow()). Negating each
+     * condition before joining would invert the logic by De Morgan's law: "hide when any" would
+     * only hide once all conditions are met, and "hide when all" as soon as one is met.
+     */
+    private function applyMode(string $combinedConditions, VisibilityMode $mode): string
+    {
+        return $mode === VisibilityMode::HIDE_WHEN
+            ? sprintf('!(%s)', $combinedConditions)
+            : sprintf('(%s)', $combinedConditions);
     }
 
     /**
